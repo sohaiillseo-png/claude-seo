@@ -24,6 +24,9 @@ the base claude-seo plugin.
 | `seo-intel/knowledge/engine-docs-rules.md` | GD-01..11 (Google docs) and BG-01..03 (Bing docs) |
 | `seo-intel/knowledge/studies-ops-rules.md` | CT, AC, CR, CQ, UX rules from data studies and tested methods |
 | `seo-intel/knowledge/claims-batch3.jsonl` | CLM-201 onward, claims for the batch 3 rules |
+| `seo-intel/knowledge/sources-batch4.md` | Batch 4 register: papers (R19-R25), Google patents (P7-P9), Google docs (G12-G14), Bing guidelines (B5-B6) |
+| `seo-intel/knowledge/papers-patents-rules.md` | RP-01..07 (papers, STUDY) and PT-01..05 (patents, mechanism only) |
+| `seo-intel/knowledge/claims-batch4.jsonl` | CLM-239..258; also GD-12..17 and BG-04..05 in engine-docs-rules.md |
 | `seo-intel/skills/si-entity-brand-check/SKILL.md` | `/si-entity-brand-check`: brand and entity audit using EB rules |
 
 ## Labels and claim types

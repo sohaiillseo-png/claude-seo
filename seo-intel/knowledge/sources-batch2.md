@@ -37,7 +37,7 @@ read 2026-12-14 unless noted. Summaries in the rules are paraphrased.
 | R2 | AI Mode user behavior study, Indig | https://www.searchenginejournal.com/what-our-ai-mode-user-behavior-study-reveals-about-the-future-of-search/557697/ | 2025-10-07. 37 US users, 7 tasks, ~250 records. ~6 pt margin of error. |
 | R3 | The science of how AI pays attention, Indig | https://www.searchenginejournal.com/the-science-of-how-ai-pays-attention/561306/ | 2026-02-17. ChatGPT only; ~18k citations matched by sentence embeddings. Correlational; sample figures inconsistent across sections. |
 | R4 | GSC data is 75% incomplete, Indig | https://www.growth-memo.com/p/gsc-data-is-75-incomplete | 2026-02-02. Paywalled: teaser only (450M impressions; ~3/4 of impressions filtered for privacy). Method not seen. |
-| R5 | Strauss et al. 2025 (arXiv), as cited in S20 | (not opened) | Second-hand only: ~24% of ChatGPT answers made without fetching; Perplexity reads ~10 pages, cites 3-4. |
+| R5 | Strauss et al. 2025 (arXiv), as cited in S20 | (not opened) | Read first-hand in batch 4 as R19 (prefer R19). Second-hand only here: ~24% of ChatGPT answers made without fetching; Perplexity reads ~10 pages, cites 3-4. |
 
 ## Google sources
 
