@@ -162,3 +162,24 @@ def test_sample_draft_planted_errors_caught():
     found = {(e["claim"], e["code"]) for e in report["errors"]}
     assert ("CLM-001", "E03") not in found
     assert {("CLM-901", "E03"), ("CLM-901", "E10"), ("CLM-902", "E04")} <= found
+
+
+def test_bing_fact_passes_with_b_source():
+    c = variant(labels=["BING"], sources=[{"id": "B1", "label": "BING", "quote": "Bing ignores changefreq."}])
+    assert run(c, source_ids={"B1"})["summary"]["result"] == "PASS"
+
+
+def test_bing_source_must_be_registered():
+    c = variant(labels=["BING"], sources=[{"id": "B9", "label": "BING", "quote": "q"}])
+    assert "E08" in codes(run(c, source_ids={"B1"}))
+
+
+def test_kb_passes():
+    claims = []
+    for f in sorted((ROOT / "knowledge").glob("claims*.jsonl")):
+        claims += claims_lint.load_claims(f)
+    ids = set()
+    for f in sorted((ROOT / "knowledge").glob("sources*.md")):
+        ids |= claims_lint.load_source_ids(f)
+    report = run(*claims, source_ids=ids)
+    assert report["summary"]["result"] == "PASS", report["errors"]

@@ -12,7 +12,7 @@ Schema: seo-intel/schema/claim.schema.json
 Rules (errors fail the run, warnings do not):
   E01 missing or malformed required field
   E02 duplicate claim id
-  E03 Fact without a GOOGLE or SITE_DATA label
+  E03 Fact without a GOOGLE, BING or SITE_DATA label
   E04 UNVERIFIED label on a claim that is not an Assumption
   E05 Inference without reasoning
   E06 Assumption without a test
@@ -23,7 +23,7 @@ Rules (errors fail the run, warnings do not):
       without a GOOGLE label (warning instead when the claim is an Assumption)
   W01 review_by date has passed (stale)
   W02 conflicts listed but status is not contested or refuted
-  W03 GOOGLE or SITE_DATA source with no quote
+  W03 GOOGLE, BING or SITE_DATA source with no quote
 
 Usage:
   python3 claims_lint.py claims.jsonl [more.jsonl ...] [--sources sources.md ...] [--today YYYY-MM-DD]
@@ -43,13 +43,13 @@ import re
 import sys
 from pathlib import Path
 
-LABELS = {"GOOGLE", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"}
+LABELS = {"GOOGLE", "BING", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"}
 CLAIM_TYPES = {"Fact", "Inference", "Assumption"}
 STATUSES = {"verified", "contested", "unverified", "refuted"}
-STRONG_LABELS = {"GOOGLE", "SITE_DATA"}
+STRONG_LABELS = {"GOOGLE", "BING", "SITE_DATA"}
 ID_RE = re.compile(r"^CLM-[0-9]{3,}$")
-SOURCE_ID_RE = re.compile(r"^[SGPDR][0-9]+$")
-SOURCES_ROW_RE = re.compile(r"^\|\s*([SGPDR][0-9]+)\s*\|", re.MULTILINE)
+SOURCE_ID_RE = re.compile(r"^[SGPDRB][0-9]+$")
+SOURCES_ROW_RE = re.compile(r"^\|\s*([SGPDRB][0-9]+)\s*\|", re.MULTILINE)
 OVERCLAIM_RE = re.compile(
     r"\bGoogle\s+(?:uses|ranks|rewards|prefers|penali[sz]es|demotes|boosts|favou?rs)\b"
     r"|\branking\s+(?:factor|signal)\b",
@@ -135,7 +135,7 @@ def lint(claims: list[dict], source_ids: set[str] | None, today: dt.date) -> dic
 
         # Strength rules
         if ctype == "Fact" and not labels & STRONG_LABELS:
-            err(cid, "E03", "a Fact needs a GOOGLE or SITE_DATA label; PATENT, PRACTITIONER and STUDY support Inference at most")
+            err(cid, "E03", "a Fact needs a GOOGLE, BING or SITE_DATA label; PATENT, PRACTITIONER and STUDY support Inference at most")
         if "UNVERIFIED" in labels and ctype != "Assumption":
             err(cid, "E04", "UNVERIFIED claims must be Assumptions")
         if ctype == "Inference" and not str(c.get("reasoning", "")).strip():
@@ -159,7 +159,7 @@ def lint(claims: list[dict], source_ids: set[str] | None, today: dt.date) -> dic
                 continue
             sid = s.get("id")
             if sid is not None and not SOURCE_ID_RE.match(str(sid)):
-                err(cid, "E01", f"source id {sid!r} must look like S1, G2, P3, D4 or R5")
+                err(cid, "E01", f"source id {sid!r} must look like S1, G2, B1, P3, D4 or R5")
             elif sid and source_ids is not None and sid not in source_ids:
                 err(cid, "E08", f"source id {sid} is not in sources.md")
             if s.get("label") in STRONG_LABELS and not str(s.get("quote", "")).strip():

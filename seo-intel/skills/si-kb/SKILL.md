@@ -27,10 +27,10 @@ table: id, statement, claim_type, labels, status, review_by. Mark stale rows.
    a `sources*.md` register; if not, add a row to the newest register first with title, URL and read date, and
    give it the next free ID for its letter.
 2. Set `labels` from the sources' labels. Set `claim_type` to the highest the
-   labels allow: GOOGLE or SITE_DATA can be Fact; STUDY, PRACTITIONER, PATENT
+   labels allow: GOOGLE, BING (Bing surfaces only) or SITE_DATA can be Fact; STUDY, PRACTITIONER, PATENT
    only Inference; UNVERIFIED only Assumption.
 3. Fill `reasoning` for an Inference and `test` for an Assumption.
-4. Set `review_by` to 6 months from today for GOOGLE and SITE_DATA claims and
+4. Set `review_by` to 6 months from today for GOOGLE, BING and SITE_DATA claims and
    3 months for the rest, unless the user gives a date.
 5. Give the next free `CLM-` number across all claim files. Append the line to the newest batch file.
 6. Run the linter. If it fails, fix the record before you finish.
@@ -46,5 +46,5 @@ Show the summary line and every error. Exit code 1 means at least one error.
 ## Rules
 
 - Never delete a claim. Mark it `refuted` and list what refutes it in `conflicts`.
-- Never raise a claim's type without a new GOOGLE or SITE_DATA source.
+- Never raise a claim's type without a new GOOGLE, BING or SITE_DATA source.
 - Paraphrase source text in `quote` when it is long; keep it short.

@@ -20,6 +20,10 @@ the base claude-seo plugin.
 | `seo-intel/knowledge/mobile-entity-indexing-rules.md` | MI-01..10: mobile-first, entity-first, passages/Fraggles |
 | `seo-intel/knowledge/ai-search-strategy-rules.md` | AI-01..14: AI Overviews, AI Mode, LLM citations |
 | `seo-intel/knowledge/claims-batch2.jsonl` | CLM-101..120, claims for the batch 2 rules |
+| `seo-intel/knowledge/sources-batch3.md` | Batch 3 register: Google re-read, Bing, Ahrefs, Semrush, Seer, NN/g, Screaming Frog and others (B1-B4, R6-R18, S23-S30) |
+| `seo-intel/knowledge/engine-docs-rules.md` | GD-01..11 (Google docs) and BG-01..03 (Bing docs) |
+| `seo-intel/knowledge/studies-ops-rules.md` | CT, AC, CR, CQ, UX rules from data studies and tested methods |
+| `seo-intel/knowledge/claims-batch3.jsonl` | CLM-201 onward, claims for the batch 3 rules |
 | `seo-intel/skills/si-entity-brand-check/SKILL.md` | `/si-entity-brand-check`: brand and entity audit using EB rules |
 
 ## Labels and claim types
@@ -29,13 +33,14 @@ Labels say where evidence comes from. Claim type says how strongly it may be sta
 | Label | Source | Highest claim type |
 |-------|--------|--------------------|
 | GOOGLE | Google docs, blog, on-record staff statements | Fact |
+| BING (batch 3) | Microsoft's own Bing docs and blog | Fact, for Bing surfaces only |
 | SITE_DATA (new) | The user's own GSC, logs, crawl, analytics | Fact, for that site only |
 | STUDY (new) | Experiments, peer-reviewed or vendor studies | Inference |
 | PRACTITIONER | Expert frameworks and case studies | Inference |
 | PATENT | Google patents and applications | Inference (mechanism only) |
 | UNVERIFIED | Nothing checked supports it, or Google contradicts it | Assumption |
 
-New source ID letters: `D` for site data, `R` for studies.
+New source ID letters: `D` for site data, `R` for studies, `B` for Bing.
 
 ## Run
 

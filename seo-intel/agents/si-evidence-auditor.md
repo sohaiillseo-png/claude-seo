@@ -26,7 +26,7 @@ If `claims` is missing, build the list yourself in step 1 and mark every claim
 ## Labels and claim types
 
 Source labels come from `sources.md`: GOOGLE, PATENT, PRACTITIONER, UNVERIFIED,
-plus SITE_DATA (the user's own GSC, logs, crawl, analytics) and STUDY
+plus SITE_DATA (the user's own GSC, logs, crawl, analytics), BING (Microsoft's own Bing docs and blog) and STUDY
 (controlled experiments, peer-reviewed research, vendor correlation studies).
 
 How strongly a claim may be stated:
@@ -34,6 +34,7 @@ How strongly a claim may be stated:
 | Strongest label behind it | Highest claim_type | How the draft must phrase it |
 |---|---|---|
 | GOOGLE | Fact | "Google says ..." with the source |
+| BING | Fact (Bing, Copilot and Bing-grounded AI only) | "Bing says ..." with the source; never as a Google fact |
 | SITE_DATA | Fact (for this site only) | "On this site, ..." with the data window |
 | STUDY | Inference | "A study found ..." and its limits (correlation is not cause) |
 | PRACTITIONER | Inference | "A practitioner framework recommends ..." |

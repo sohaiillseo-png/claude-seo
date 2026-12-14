@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "seo-intel/claim.schema.json",
   "title": "seo-intel claim record",
-  "description": "One SEO claim with its evidence. Labels match knowledge/sources.md (GOOGLE, PATENT, PRACTITIONER, UNVERIFIED) plus SITE_DATA and STUDY added by the QA core. claim_type says how strongly the claim may be stated.",
+  "description": "One SEO claim with its evidence. Labels match knowledge/sources.md (GOOGLE, PATENT, PRACTITIONER, UNVERIFIED) plus SITE_DATA and STUDY added by the QA core, and BING (Microsoft's own docs, Bing surfaces only) added in batch 3. claim_type says how strongly the claim may be stated.",
   "type": "object",
   "required": ["id", "statement", "claim_type", "labels", "sources", "status", "review_by"],
   "additionalProperties": false,
@@ -14,7 +14,7 @@
       "type": "array",
       "minItems": 1,
       "uniqueItems": true,
-      "items": {"enum": ["GOOGLE", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]}
+      "items": {"enum": ["GOOGLE", "BING", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]}
     },
     "scope": {"type": "string", "description": "Where the claim holds, e.g. 'Google web search' or 'example.com, Nov 2026'."},
     "sources": {
@@ -23,9 +23,9 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
-          "id": {"type": "string", "pattern": "^[SGPDR][0-9]+$", "description": "ID from knowledge/sources.md"},
+          "id": {"type": "string", "pattern": "^[SGPDRB][0-9]+$", "description": "ID from knowledge/sources.md"},
           "url": {"type": "string", "pattern": "^https?://"},
-          "label": {"enum": ["GOOGLE", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]},
+          "label": {"enum": ["GOOGLE", "BING", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]},
           "quote": {"type": "string", "description": "Short supporting passage, paraphrased if long"},
           "retrieved_at": {"type": "string", "format": "date"}
         },

@@ -26,7 +26,7 @@ knowledge base. Team leads and specialists come in later phases.
 
 - Claim schema: `seo-intel/schema/claim.schema.json`
 - Claims: every `seo-intel/knowledge/claims*.jsonl`
-- Source registers: every `seo-intel/knowledge/sources*.md` (labels GOOGLE, PATENT, PRACTITIONER, UNVERIFIED; QA core adds SITE_DATA and STUDY)
+- Source registers: every `seo-intel/knowledge/sources*.md` (labels GOOGLE, PATENT, PRACTITIONER, UNVERIFIED; QA core adds SITE_DATA and STUDY; batch 3 adds BING for Bing-only facts)
 - Rules: `seo-intel/knowledge/semantic-seo-rules.md` (SW-xx, TM-xx)
 - Linter: `python3 -I seo-intel/scripts/claims_lint.py --kb seo-intel/knowledge`
 - Gate and run log: `python3 -I seo-intel/scripts/si_gate.py` (`start`, `lint`, `verdict`, `answer`, `status`, `deliver`, `list`)
