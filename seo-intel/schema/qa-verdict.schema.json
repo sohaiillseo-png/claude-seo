@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seo-intel/qa-verdict.schema.json",
+  "title": "si-evidence-auditor verdict",
+  "description": "Machine-readable QA verdict. si_gate.py checks it against the draft's current hash before anything is delivered.",
+  "type": "object",
+  "required": ["verdict", "draft", "draft_sha256", "claims", "linter"],
+  "additionalProperties": false,
+  "properties": {
+    "verdict": {"enum": ["PASS", "PASS WITH LABELS", "FAIL", "NEEDS_HUMAN"]},
+    "draft": {"type": "string"},
+    "draft_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "draft_text", "claim_type", "source_check"],
+        "additionalProperties": false,
+        "properties": {
+          "claim": {"type": "string", "description": "CLM-id, or 'unrecorded'"},
+          "draft_text": {"type": "string"},
+          "claim_type": {"enum": ["Fact", "Inference", "Assumption"]},
+          "labels": {"type": "array", "items": {"type": "string"}},
+          "source_check": {"enum": ["supported", "weaker", "not found", "contradicted", "not checked", "n/a"]},
+          "problem": {"type": "string"},
+          "fix": {"type": "string"}
+        }
+      }
+    },
+    "linter": {
+      "type": "object",
+      "required": ["result"],
+      "properties": {
+        "result": {"enum": ["PASS", "FAIL"]},
+        "codes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "question": {"type": "string", "description": "Required for NEEDS_HUMAN: one question the user can answer"},
+    "not_checked": {"type": "array", "items": {"type": "string"}}
+  }
+}

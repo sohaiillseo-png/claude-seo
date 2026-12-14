@@ -26,7 +26,11 @@ Rules (errors fail the run, warnings do not):
   W03 GOOGLE or SITE_DATA source with no quote
 
 Usage:
-  python3 claims_lint.py claims.jsonl [--sources knowledge/sources.md] [--today YYYY-MM-DD]
+  python3 claims_lint.py claims.jsonl [more.jsonl ...] [--sources sources.md ...] [--today YYYY-MM-DD]
+  python3 claims_lint.py --kb seo-intel/knowledge      # every claims*.jsonl and sources*.md there
+
+Several claim files are checked as one set (duplicate IDs across files are E02).
+Several source registers are merged before source IDs are checked.
 
 Output: JSON on stdout. Exit code 0 when there are no errors, 1 otherwise, 2 on bad input.
 """
@@ -181,8 +185,9 @@ def lint(claims: list[dict], source_ids: set[str] | None, today: dt.date) -> dic
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("claims", type=Path, help="JSONL or JSON list of claim records")
-    ap.add_argument("--sources", type=Path, help="knowledge/sources.md, to check source IDs")
+    ap.add_argument("claims", type=Path, nargs="*", help="JSONL or JSON list files of claim records")
+    ap.add_argument("--sources", type=Path, action="append", help="source register (repeatable)")
+    ap.add_argument("--kb", type=Path, help="knowledge folder: lint every claims*.jsonl against every sources*.md in it")
     ap.add_argument("--today", help="override today's date (YYYY-MM-DD), for tests")
     args = ap.parse_args(argv)
 
@@ -190,14 +195,32 @@ def main(argv: list[str] | None = None) -> int:
     if today is None:
         print(json.dumps({"error": "--today must be YYYY-MM-DD"}))
         return 2
+    claim_files = list(args.claims)
+    source_files = list(args.sources or [])
+    if args.kb:
+        claim_files += sorted(args.kb.glob("claims*.jsonl"))
+        source_files += sorted(args.kb.glob("sources*.md"))
+    if not claim_files:
+        print(json.dumps({"error": "give claim files or --kb"}))
+        return 2
     try:
-        claims = load_claims(args.claims)
-        source_ids = load_source_ids(args.sources) if args.sources else None
+        claims = []
+        for f in claim_files:
+            claims.extend(load_claims(f))
+        source_ids = None
+        if source_files:
+            source_ids = set()
+            for f in source_files:
+                source_ids |= load_source_ids(f)
     except (OSError, ValueError) as exc:
         print(json.dumps({"error": str(exc)}))
         return 2
 
     report = lint(claims, source_ids, today)
+    report["inputs"] = {
+        "claim_files": [str(f) for f in claim_files],
+        "source_files": [str(f) for f in source_files],
+    }
     print(json.dumps(report, indent=2, ensure_ascii=False))
     return 1 if report["errors"] else 0
 
