@@ -1,0 +1,3 @@
+{"id": "CLM-001", "statement": "Google says it has no preferred word count for content.", "claim_type": "Fact", "labels": ["GOOGLE"], "sources": [{"id": "G2", "label": "GOOGLE", "quote": "Google has no preferred word count."}], "status": "verified", "review_by": "2027-06-14"}
+{"id": "CLM-901", "statement": "Google uses website representation vectors to judge whether a site is on-topic.", "claim_type": "Fact", "labels": ["PATENT"], "sources": [{"id": "P1", "label": "PATENT"}], "status": "verified", "review_by": "2027-06-14"}
+{"id": "CLM-902", "statement": "Every featured snippet answer should be exactly 40 words.", "claim_type": "Inference", "labels": ["UNVERIFIED"], "sources": [{"id": "S1"}], "status": "unverified", "review_by": "2027-03-14"}

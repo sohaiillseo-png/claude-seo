@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "seo-intel/claim.schema.json",
+  "title": "seo-intel claim record",
+  "description": "One SEO claim with its evidence. Labels match knowledge/sources.md (GOOGLE, PATENT, PRACTITIONER, UNVERIFIED) plus SITE_DATA and STUDY added by the QA core. claim_type says how strongly the claim may be stated.",
+  "type": "object",
+  "required": ["id", "statement", "claim_type", "labels", "sources", "status", "review_by"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^CLM-[0-9]{3,}$"},
+    "statement": {"type": "string", "minLength": 10},
+    "claim_type": {"enum": ["Fact", "Inference", "Assumption"]},
+    "labels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["GOOGLE", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]}
+    },
+    "scope": {"type": "string", "description": "Where the claim holds, e.g. 'Google web search' or 'example.com, Nov 2026'."},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^[SGPDR][0-9]+$", "description": "ID from knowledge/sources.md"},
+          "url": {"type": "string", "pattern": "^https?://"},
+          "label": {"enum": ["GOOGLE", "PATENT", "PRACTITIONER", "UNVERIFIED", "SITE_DATA", "STUDY"]},
+          "quote": {"type": "string", "description": "Short supporting passage, paraphrased if long"},
+          "retrieved_at": {"type": "string", "format": "date"}
+        },
+        "anyOf": [{"required": ["id"]}, {"required": ["url"]}]
+      }
+    },
+    "reasoning": {"type": "string", "description": "Required for Inference: the step from evidence to claim."},
+    "test": {"type": "string", "description": "Required for Assumption: what would confirm or refute it."},
+    "rule_refs": {"type": "array", "items": {"type": "string"}, "description": "Rule IDs such as SW-03 or TM-05"},
+    "conflicts": {"type": "array", "items": {"type": "string"}, "description": "Claim IDs or source IDs that disagree"},
+    "status": {"enum": ["verified", "contested", "unverified", "refuted"]},
+    "review_by": {"type": "string", "format": "date"}
+  }
+}
