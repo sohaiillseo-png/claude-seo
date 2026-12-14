@@ -13,6 +13,12 @@ the base claude-seo plugin.
 | `skills/si/SKILL.md` | `/si` director: `qa`, `ask`, `kb` |
 | `skills/si-kb/SKILL.md` | `/si-kb`: search, add, stale, lint |
 | `tests/` | Linter tests and a sample draft with planted errors |
+| `knowledge/sources-batch2.md` | Batch 2 source register: Kalicube, MobileMoxie, Growth Memo, Google (S8-S22, R1-R5, G5-G11) |
+| `knowledge/entity-brand-serp-rules.md` | EB-01..11: Entity Home, Brand SERP, knowledge panel |
+| `knowledge/mobile-entity-indexing-rules.md` | MI-01..10: mobile-first, entity-first, passages/Fraggles |
+| `knowledge/ai-search-strategy-rules.md` | AI-01..14: AI Overviews, AI Mode, LLM citations |
+| `knowledge/claims-batch2.jsonl` | CLM-101..120, claims for the batch 2 rules |
+| `skills/si-entity-brand-check/SKILL.md` | `/si-entity-brand-check`: brand and entity audit using EB rules |
 
 ## Labels and claim types
 
@@ -30,6 +36,13 @@ Labels say where evidence comes from. Claim type says how strongly it may be sta
 New source ID letters: `D` for site data, `R` for studies.
 
 ## Run
+
+Batch 2 has its own register until the branches merge:
+
+```
+python3 -I seo-intel/scripts/claims_lint.py seo-intel/knowledge/claims-batch2.jsonl --sources seo-intel/knowledge/sources-batch2.md
+```
+
 
 ```
 python3 -I seo-intel/scripts/claims_lint.py seo-intel/knowledge/claims.jsonl --sources seo-intel/knowledge/sources.md
